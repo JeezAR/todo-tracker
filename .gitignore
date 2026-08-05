@@ -1,0 +1,10 @@
+# Binarios compilados
+todo-tracker
+*.exe
+
+# Archivos de IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
