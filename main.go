@@ -23,6 +23,10 @@ var (
 func main() {
 	http.HandleFunc("/todos", todosHandler)
 	http.HandleFunc("/todos/", todoHandler)
+	http.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("ok"))
+	})
 
 	println("Server listening on :8080")
 	http.ListenAndServe(":8080", nil)
