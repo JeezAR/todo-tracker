@@ -5,7 +5,11 @@ on:
     branches:
       - main
       - master
-
+      # No ejecutar el pipeline si los cambios solo fueron en estas rutas:
+    paths-ignore:
+      - 'terraform/**'
+      - 'k8s/**'
+      - '**.md'
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
