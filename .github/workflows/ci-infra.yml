@@ -1,0 +1,46 @@
+name: Infra Terraform CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+    paths:
+      - 'terraform/**'
+
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'terraform/**'
+
+jobs:
+  terraform-checks:
+    name: Validate & Plan Terraform
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.5.0"
+
+      - name: Verificar formato (terraform fmt)
+        run: terraform fmt -check -recursive terraform/
+
+      - name: Inicializar Terraform
+        run: terraform init
+        working-directory: ./terraform
+
+      - name: Validar sintaxis (terraform validate)
+        run: terraform validate
+        working-directory: ./terraform
+
+      - name: Plan de Infraestructura (terraform plan)
+        if: github.event_name == 'pull_request'
+        run: terraform plan
+        working-directory: ./terraform
